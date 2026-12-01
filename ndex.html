@@ -1,0 +1,197 @@
+
+
+<!DOCTYPE html>
+
+<html lang="th">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Plakoro Companion TH</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#101522;color:#fff;font-family:Arial,sans-serif}
+
+header{padding:25px 18px;background:linear-gradient(130deg,#ed4545,#862d48)}
+
+header h1{margin:8px 0;font-size:25px}
+
+header p{margin:0;font-size:13px}
+
+nav{display:flex;gap:8px;padding:12px;overflow:auto;background:#192234;position:sticky;top:0}
+
+nav button{white-space:nowrap;border:0;border-radius:9px;padding:11px 15px;background:#344158;color:white}
+
+nav button.active{background:#e94b55}
+
+main{padding:18px;max-width:750px;margin:auto}
+
+h2{font-size:21px}
+
+input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #46536b;background:#202c40;color:white;margin:8px 0}
+
+.card{background:#202c40;border:1px solid #35445d;border-radius:13px;padding:15px;margin:10px 0}
+
+.card h3{margin:0 0 8px}
+
+.small{font-size:13px;color:#aab8ce}
+
+button.action{background:#e94b55;color:white;border:0;padding:12px 17px;border-radius:9px;margin-top:8px}
+
+footer{text-align:center;padding:25px;color:#8492a9;font-size:12px}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div>POKÉMON PLAKORO</div>
+
+<h1>Plakoro Companion TH</h1>
+
+<p>คู่มือและเครื่องมือช่วยเล่น Plakoro</p>
+
+</header>
+
+<nav>
+
+<button class="active" onclick="page('home',this)">หน้าหลัก</button>
+
+<button onclick="page('dex',this)">Pokédex</button>
+
+<button onclick="page('moves',this)">การ์ดท่า</button>
+
+<button onclick="page('build',this)">Build</button>
+
+</nav>
+
+<main id="content"></main>
+
+<footer>Plakoro Companion TH · Fan-made project</footer>
+
+<script>
+
+const pokemon=[
+
+{name:"Pikachu",type:"Electric",detail:"ข้อมูลตัวอย่าง"},
+
+{name:"Eevee",type:"Normal",detail:"ข้อมูลตัวอย่าง"},
+
+{name:"Charizard",type:"Fire / Flying",detail:"ข้อมูลตัวอย่าง"},
+
+{name:"Lucario",type:"Fighting / Steel",detail:"ข้อมูลตัวอย่าง"}
+
+];
+
+function page(name,btn){
+
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+
+if(btn)btn.classList.add("active");
+
+const c=document.getElementById("content");
+
+if(name==="home"){
+
+c.innerHTML=`<h2>ยินดีต้อนรับ!</h2>
+
+<div class="card"><h3>📘 Pokédex</h3><p class="small">ค้นหาข้อมูลโปเกม่อน</p></div>
+
+<div class="card"><h3>⚡ Move Cards</h3><p class="small">รวมข้อมูลการ์ดท่า</p></div>
+
+<div class="card"><h3>🛠️ Build Maker</h3><p class="small">จัดชุดโปเกม่อนของคุณ</p></div>
+
+<p class="small">ข้อมูลที่แสดงตอนนี้เป็นตัวอย่าง รอเพิ่มข้อมูลเกมจริง</p>`;
+
+}
+
+if(name==="dex"){
+
+c.innerHTML=`<h2>Pokédex</h2>
+
+<input id="search" placeholder="ค้นหาชื่อโปเกม่อน..." oninput="searchDex()">
+
+<div id="results"></div>`;
+
+searchDex();
+
+}
+
+if(name==="moves"){
+
+c.innerHTML=`<h2>Move Cards</h2>
+
+<p class="small">พื้นที่สำหรับฐานข้อมูลการ์ดท่า</p>
+
+<div class="card">เราจะเพิ่มชื่อท่า คำอธิบาย และเงื่อนไขการใช้ในขั้นต่อไป</div>`;
+
+}
+
+if(name==="build"){
+
+c.innerHTML=`<h2>Build Maker</h2>
+
+<div class="card">
+
+<label>เลือกโปเกม่อน</label>
+
+<select id="choice">${pokemon.map(p=>`<option>${p.name}</option>`).join("")}</select>
+
+<label>ชื่อชุด Build</label>
+
+<input id="buildname" placeholder="เช่น ทีมของฉัน">
+
+<button class="action" onclick="saveBuild()">บันทึก Build</button>
+
+<div id="saved"></div>
+
+</div>`;
+
+}
+
+}
+
+function searchDex(){
+
+const q=(document.getElementById("search")?.value||"").toLowerCase();
+
+const r=document.getElementById("results");
+
+if(!r)return;
+
+r.innerHTML=pokemon.filter(p=>p.name.toLowerCase().includes(q)).map(p=>
+
+`<div class="card"><h3>${p.name}</h3><div class="small">ธาตุ: ${p.type}</div><div class="small">${p.detail}</div></div>`
+
+).join("")||"ไม่พบข้อมูล";
+
+}
+
+function saveBuild(){
+
+const name=document.getElementById("buildname").value||"Build ของฉัน";
+
+const p=document.getElementById("choice").value;
+
+document.getElementById("saved").innerHTML=
+
+`<div class="card">บันทึกในหน้านี้แล้ว: <b>${name}</b><br>${p}</div>`;
+
+}
+
+page("home",document.querySelector("nav button"));
+
+</script>
+
+</body>
+
+</html>
